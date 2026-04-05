@@ -9,6 +9,15 @@ interface PoolResponse {
   genreMap: Record<number, string>;
 }
 
+function clientShuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 export default function Home() {
   const [pool, setPool] = useState<MoviePoolItem[]>([]);
   const [genreMap, setGenreMap] = useState<Record<number, string>>({});
@@ -50,10 +59,14 @@ export default function Home() {
         const res = await fetch("/api/movies");
         if (!res.ok) throw new Error("pool fetch failed");
         const { pool: fetchedPool, genreMap: fetchedGenreMap }: PoolResponse = await res.json();
-        setPool(fetchedPool);
+        // Shuffle client-side so every page load starts with a different order
+        const shuffled = clientShuffle(fetchedPool);
+        const startIdx = Math.floor(Math.random() * shuffled.length);
+        setPool(shuffled);
         setGenreMap(fetchedGenreMap);
-        if (fetchedPool.length > 0) {
-          await loadDetail(fetchedPool[0], fetchedGenreMap);
+        setIdx(startIdx);
+        if (shuffled.length > 0) {
+          await loadDetail(shuffled[startIdx], fetchedGenreMap);
         }
       } catch {
         setError("Couldn't load movies. Check your TMDB_API_KEY.");
@@ -65,7 +78,11 @@ export default function Home() {
 
   const handleReroll = useCallback(() => {
     if (!pool.length) return;
-    const nextIdx = (idx + 1) % pool.length;
+    // Pick a random index that isn't the current one
+    let nextIdx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && nextIdx === idx) {
+      nextIdx = (nextIdx + 1) % pool.length;
+    }
     setIdx(nextIdx);
     loadDetail(pool[nextIdx], genreMap);
   }, [pool, idx, genreMap, loadDetail]);
@@ -73,9 +90,9 @@ export default function Home() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
       <div className="mb-8 text-center">
-        <p className="text-[#444] text-[10px] uppercase tracking-[4px] mb-2">Top Rated</p>
-        <h2 className="text-[#a78bfa] text-2xl font-bold uppercase tracking-[6px]">
-          Watch This
+        <p className="text-[#555] text-[11px] tracking-[3px] mb-2">not sure what to watch?</p>
+        <h2 className="text-[#a78bfa] text-3xl font-bold tracking-tight">
+          Let fate decide.
         </h2>
       </div>
 
@@ -89,7 +106,7 @@ export default function Home() {
         <MovieCard movie={currentMovie} onReroll={handleReroll} loading={loading} />
       ) : null}
 
-      <p className="mt-12 text-[#333] text-[10px] uppercase tracking-widest">
+      <p className="mt-12 text-[#2a2a2a] text-[10px] uppercase tracking-widest">
         Powered by TMDB
       </p>
     </main>

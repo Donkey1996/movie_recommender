@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { TagBadge } from "./TagBadge";
 import { RerollButton } from "./RerollButton";
+import { ShareButtons } from "./ShareButtons";
 import type { MovieDetail } from "@/lib/tmdb";
 
 interface MovieCardProps {
@@ -69,6 +70,8 @@ export function MovieCard({ movie, onReroll, loading = false }: MovieCardProps) 
       <div className="mt-4 flex justify-center">
         <RerollButton onClick={onReroll} loading={loading} />
       </div>
+
+      <ShareButtons title={movie.title} imdbUrl={imdbUrl} />
     </div>
   );
 }
