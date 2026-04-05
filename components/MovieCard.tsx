@@ -45,7 +45,7 @@ export function MovieCard({ movie, onReroll, loading = false }: MovieCardProps) 
           </div>
 
           {/* Metadata */}
-          <div className="flex-1 p-5 flex flex-col justify-between min-h-[240px]">
+          <div className="flex-1 p-5 flex flex-col justify-between">
             <div>
               <h1 className="text-white font-bold text-lg uppercase tracking-wide leading-tight mb-3 group-hover:text-[#a78bfa] transition-colors">
                 {movie.title}
@@ -56,7 +56,7 @@ export function MovieCard({ movie, onReroll, loading = false }: MovieCardProps) 
                 {movie.year > 0 && <TagBadge label={String(movie.year)} />}
                 {movie.director && <TagBadge label={movie.director} />}
               </div>
-              <p className="text-[#888] text-[13px] leading-relaxed line-clamp-4">
+              <p className="text-[#888] text-[13px] leading-relaxed">
                 {movie.overview}
               </p>
             </div>

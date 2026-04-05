@@ -47,6 +47,7 @@ export default function Home() {
         overview: item.overview,
         director: null,
         imdbId: null,
+        tagline: null,
       });
     } finally {
       setLoading(false);
@@ -89,10 +90,10 @@ export default function Home() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
-      <div className="mb-8 text-center">
-        <p className="text-[#555] text-[11px] tracking-[3px] mb-2">not sure what to watch?</p>
-        <h2 className="text-[#a78bfa] text-3xl font-bold tracking-tight">
-          Let fate decide.
+      <div className="mb-8 text-center max-w-xl px-2">
+        <p className="text-[#555] text-[11px] tracking-[3px] mb-3">not sure what to watch?</p>
+        <h2 className="text-[#a78bfa] text-2xl font-bold leading-snug italic">
+          &ldquo;{currentMovie?.tagline || "Let fate decide."}&rdquo;
         </h2>
       </div>
 

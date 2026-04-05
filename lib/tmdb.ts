@@ -44,6 +44,7 @@ export interface TmdbMovieDetail {
   genres: TmdbGenre[];
   overview: string;
   imdb_id: string | null;
+  tagline: string | null;
 }
 
 export interface TmdbCredits {
@@ -70,6 +71,7 @@ export interface MovieDetail {
   overview: string;
   director: string | null;
   imdbId: string | null;
+  tagline: string | null;
 }
 
 export async function fetchTopRatedPage(page: number): Promise<TmdbMovieSummary[]> {
@@ -103,5 +105,6 @@ export async function fetchMovieDetail(id: number): Promise<MovieDetail> {
     overview: detail.overview,
     director,
     imdbId: detail.imdb_id,
+    tagline: detail.tagline || null,
   };
 }
